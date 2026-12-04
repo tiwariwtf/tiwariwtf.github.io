@@ -5,132 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prabhat Tiwari</title>
 <style>
-html,body{margin:0;height:100%;background:#050505;overflow:hidden;font-family:ui-monospace,Menlo,monospace}
-body{display:flex;align-items:center;justify-content:center;
-background:radial-gradient(ellipse at 50% 60%,#1b1b1b 0%,#0a0a0a 60%,#030303 100%)}
-svg{width:min(96vw,170vh);height:auto;max-height:96vh;display:block}
-#hint{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#9a9a9a;font-size:13px;letter-spacing:.2em;
-text-transform:uppercase;animation:pulse 1.8s ease-in-out infinite;transition:opacity .6s;pointer-events:none}
-#hint.gone{opacity:0}
-@keyframes pulse{50%{opacity:.35}}
-/* ghost */
-#ghost{animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.hem{animation:hem 2.4s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes hem{50%{transform:scaleX(1.03) translateY(3px)}}
-.armL{transform-origin:318px 372px;animation:typeL .36s ease-in-out infinite}
-.armR{transform-origin:482px 372px;animation:typeR .36s ease-in-out infinite .18s}
-@keyframes typeL{50%{transform:rotate(-7deg) translateY(6px)}}
-@keyframes typeR{50%{transform:rotate(7deg) translateY(6px)}}
-.glint{animation:glint 3.5s ease-in-out infinite}
-@keyframes glint{0%,60%{transform:translateX(-30px);opacity:0}70%{opacity:.9}100%{transform:translateX(40px);opacity:0}}
-.lines{animation:scroll 6s linear infinite}
-@keyframes scroll{to{transform:translateY(-120px)}}
-.cursor{animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.glow{animation:flick 3s ease-in-out infinite}
-@keyframes flick{0%,100%{opacity:.55}50%{opacity:.8}45%{opacity:.62}}
-.dust circle{animation:rise 7s linear infinite;opacity:0}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-260px);opacity:0}}
-.dust circle:nth-child(2){animation-delay:-1.5s}.dust circle:nth-child(3){animation-delay:-3s}
-.dust circle:nth-child(4){animation-delay:-4.2s}.dust circle:nth-child(5){animation-delay:-5.5s}.dust circle:nth-child(6){animation-delay:-2.2s}
-.key{animation:key .36s steps(1) infinite}
-.key:nth-child(2n){animation-delay:.12s}.key:nth-child(3n){animation-delay:.24s}
-@keyframes key{50%{fill:#e8d9a8}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:20s!important}}
+html,body{margin:0;height:100%;background:#030303;overflow:hidden;font-family:ui-monospace,Menlo,monospace}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#151311 0%,#080808 60%,#020202 100%)}
+svg{width:min(100vw,175vh);height:auto;max-height:100vh;display:block}
+#hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#8c8470;font-size:11px;letter-spacing:.28em;text-transform:uppercase;animation:pulse 2.4s ease-in-out infinite;transition:opacity .8s;pointer-events:none}
+#hint.gone{opacity:0;animation:none}
+@keyframes pulse{50%{opacity:.3}}
+.light{animation:lp 5s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:.55}50%{opacity:.95}}
+.beam{animation:lp 5s ease-in-out infinite;animation-delay:-1s}
+#torso{transform-origin:450px 330px;animation:br 4.5s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.012,1.022)}}
+#head{transform-origin:432px 212px;animation:nod 1.7s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(2.6deg) translateY(1.5px)}60%{transform:rotate(-.6deg)}}
+.ear{animation:ep 1.7s ease-in-out infinite}
+@keyframes ep{0%,100%{opacity:.35}30%{opacity:1}}
+#foot{transform-origin:350px 330px;animation:ft 1.7s ease-in-out infinite}
+@keyframes ft{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}}
+.dust circle{animation:rise 9s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(18px,-300px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:30s!important}}
 </style>
 </head>
 <body>
-<svg viewBox="0 70 800 460" xmlns="http://www.w3.org/2000/svg" aria-label="Ghost typing at a computer">
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Silhouette of a boy in headphones sitting like a king">
 <defs>
- <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d2d2d2"/></linearGradient>
- <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
- <radialGradient id="halo"><stop offset="0" stop-color="#e8d9a8" stop-opacity=".55"/><stop offset="1" stop-color="#e8d9a8" stop-opacity="0"/></radialGradient>
- <clipPath id="clipScr"><rect x="330" y="395" width="140" height="82" rx="4"/></clipPath>
- <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3e3b0" stop-opacity=".75"/><stop offset=".45" stop-color="#c9a45c" stop-opacity=".22"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d0" stop-opacity=".30"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></linearGradient>
+ <radialGradient id="floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9bd78" stop-opacity=".28"/><stop offset="1" stop-color="#d9bd78" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#b8923f"/></linearGradient>
+ <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+ <!-- shapes reused for dark body and gold rim -->
+ <g id="legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M470 352 L372 352 L368 428" stroke-width="30"/>
+  <path d="M370 432 L330 436" stroke-width="20"/>
+  <path d="M474 330 L356 322" stroke-width="32"/>
+  <g id="foot"><path d="M352 326 L318 392" stroke-width="26"/><path d="M322 396 L286 404" stroke-width="17"/></g>
+ </g>
+ <g id="torsoShape" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M418 232 C400 250 412 300 440 346 L496 346 C500 300 492 252 466 226 Z" fill="currentColor"/>
+  <path d="M456 240 C490 262 504 296 482 306 L430 304" stroke-width="22" fill="none" stroke="currentColor"/>
+  <path d="M432 300 L394 300" stroke-width="15" fill="none" stroke="currentColor"/>
+ </g>
+ <g id="headShape">
+  <path d="M432 222 L430 196 L452 196 L456 224 Z" fill="currentColor"/>
+  <path d="M398 150 C396 112 424 96 450 104 C478 112 482 150 474 178 C468 200 450 210 430 208 C412 204 400 184 398 150 Z" fill="currentColor"/>
+  <path d="M398 168 L386 176 L398 184 Z" fill="currentColor"/>
+ </g>
 </defs>
-<ellipse class="glow" cx="400" cy="400" rx="330" ry="200" fill="url(#halo)"/>
-<g class="dust" fill="#f1e6c4"><circle cx="150" cy="430" r="2.2"/><circle cx="640" cy="440" r="2"/><circle cx="260" cy="460" r="1.6"/><circle cx="560" cy="450" r="2.4"/><circle cx="90" cy="400" r="1.8"/><circle cx="710" cy="410" r="1.6"/></g>
-<!-- ghost -->
-<g id="ghost">
- <ellipse cx="400" cy="130" rx="95" ry="10" fill="#fff" opacity=".0"/>
- <path d="M300 400 C292 300 300 130 400 112 C500 130 508 300 500 400 L500 420 C485 408 472 430 456 418 C440 406 426 430 410 418 C394 406 380 430 364 418 C348 406 334 430 318 418 C310 414 304 412 300 420 Z" fill="url(#sheet)" stroke="#b4b4b4" stroke-width="2"/>
- <g class="hem" opacity=".0"><rect x="300" y="410" width="200" height="6"/></g>
- <path d="M318 175 C330 150 360 135 390 133" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
- <!-- folds -->
- <path d="M350 300 C345 340 348 370 352 400 M450 300 C455 340 452 370 448 400" stroke="#bdbdbd" stroke-width="2" fill="none" opacity=".7"/>
- <!-- sunglasses -->
- <g>
-  <path d="M338 215 Q338 200 352 200 L388 200 Q398 200 398 214 Q398 244 372 246 Q338 246 338 215Z" fill="#0a0a0f"/>
-  <path d="M402 214 Q402 200 412 200 L448 200 Q462 200 462 215 Q462 246 428 246 Q402 244 402 214Z" fill="#0a0a0f"/>
-  <rect x="396" y="205" width="8" height="5" fill="#0a0a0f"/>
-  <path d="M338 207 L318 200 M462 207 L482 200" stroke="#0a0a0f" stroke-width="4" stroke-linecap="round"/>
-  <g clip-path="inset(0)"><rect class="glint" x="346" y="203" width="10" height="40" fill="#fff" opacity=".0" transform="skewX(-20)"/></g>
-  <path d="M346 208 L374 208" stroke="#666" stroke-width="3" opacity=".8"/><path d="M414 208 L442 208" stroke="#666" stroke-width="3" opacity=".8"/>
- </g>
- <!-- arms -->
- <g class="armL"><path d="M318 330 C298 360 312 392 346 418" stroke="#ececec" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M318 330 C298 360 312 392 346 418" stroke="#b4b4b4" stroke-width="2" fill="none" transform="translate(-13 0)"/></g>
- <g class="armR"><path d="M482 330 C502 360 488 392 454 418" stroke="#ececec" stroke-width="26" stroke-linecap="round" fill="none"/></g>
-</g>
-<!-- monitor (in front of lower ghost) -->
+
+<rect width="800" height="500" fill="#000" opacity="0"/>
+<ellipse class="light" cx="440" cy="250" rx="300" ry="230" fill="url(#glow)"/>
+<polygon class="beam" points="400,-10 520,-10 640,460 260,460" fill="url(#cone)"/>
+<ellipse cx="420" cy="452" rx="330" ry="34" fill="url(#floor)"/>
+
+<!-- throne chair back -->
 <g>
- <rect x="318" y="383" width="164" height="106" rx="9" fill="#161616" stroke="#333" stroke-width="2"/>
- <rect x="330" y="395" width="140" height="82" rx="4" fill="url(#scr)"/>
- <g clip-path="url(#clipScr)">
-  <g class="lines" font-size="7" fill="#e8d9a8">
-   <g id="code">
-    <rect x="336" y="402" width="50" height="4" rx="2" fill="#e8d9a8"/><rect x="392" y="402" width="30" height="4" rx="2" fill="#ffffff"/>
-    <rect x="346" y="412" width="70" height="4" rx="2" fill="#b8b8b8"/><rect x="346" y="422" width="40" height="4" rx="2" fill="#e8d9a8"/><rect x="392" y="422" width="52" height="4" rx="2" fill="#c9a45c"/>
-    <rect x="346" y="432" width="84" height="4" rx="2" fill="#ffffff"/><rect x="336" y="442" width="26" height="4" rx="2" fill="#e8d9a8"/><rect x="368" y="442" width="60" height="4" rx="2" fill="#b8b8b8"/>
-    <rect x="346" y="452" width="54" height="4" rx="2" fill="#c9a45c"/><rect x="336" y="462" width="76" height="4" rx="2" fill="#e8d9a8"/><rect x="336" y="472" width="38" height="4" rx="2" fill="#ffffff"/>
-    <rect x="336" y="482" width="50" height="4" rx="2" fill="#e8d9a8"/><rect x="392" y="482" width="30" height="4" rx="2" fill="#ffffff"/>
-    <rect x="346" y="492" width="70" height="4" rx="2" fill="#b8b8b8"/><rect x="346" y="502" width="40" height="4" rx="2" fill="#e8d9a8"/>
-    <rect x="346" y="512" width="84" height="4" rx="2" fill="#ffffff"/><rect x="336" y="522" width="26" height="4" rx="2" fill="#e8d9a8"/>
-   </g>
-   <use href="#code" y="120"/>
-  </g>
-  <rect class="cursor" x="436" y="466" width="5" height="8" fill="#fff"/>
+ <path d="M500 440 L500 120 Q500 92 530 92 L560 92 Q590 92 590 120 L590 440 Z" fill="#050505" stroke="#2a2418" stroke-width="2"/>
+ <path d="M508 128 Q508 100 530 100" stroke="#b8923f" stroke-width="2" fill="none" opacity=".55"/>
+ <path d="M470 340 L600 340 L600 366 L470 366 Z" fill="#060606"/>
+ <rect x="380" y="362" width="226" height="12" fill="#040404"/>
+ <rect x="486" y="374" width="18" height="70" fill="#040404"/><rect x="586" y="374" width="18" height="70" fill="#040404"/>
+</g>
+
+<!-- boy: gold rim copy offset, dark body on top -->
+<g id="boy">
+ <g color="#f1dca0" fill="#f1dca0" transform="translate(-3,-2.5)" opacity=".95" filter="url(#blur1)">
+  <use href="#legs" stroke="#f1dca0"/>
+  <g id="torsoR"><use href="#torsoShape" stroke="#f1dca0"/></g>
+  <use href="#headShape"/>
  </g>
- <rect x="330" y="395" width="140" height="82" rx="4" fill="#e8d9a8" opacity=".07"/>
- <rect x="390" y="489" width="20" height="0" />
+ <g color="#020202" fill="#020202">
+  <use href="#legs" stroke="#020202"/>
+  <g id="torso"><use href="#torsoShape" stroke="#020202"/>
+   <g id="head">
+    <use href="#headShape"/>
+    <!-- headphones -->
+    <path d="M392 156 C388 100 440 78 470 104 C486 120 484 150 480 164" fill="none" stroke="#020202" stroke-width="9" stroke-linecap="round"/>
+    <path d="M393 150 C392 106 438 84 468 106" fill="none" stroke="url(#rim)" stroke-width="2" opacity=".9"/>
+    <ellipse cx="438" cy="170" rx="19" ry="25" fill="#020202"/>
+    <path d="M419 160 C421 142 440 140 454 150" fill="none" stroke="url(#rim)" stroke-width="2.4" opacity=".95"/>
+    <ellipse class="ear" cx="438" cy="170" rx="9" ry="14" fill="none" stroke="#e8c776" stroke-width="1.4"/>
+   </g>
+  </g>
+ </g>
 </g>
-<!-- desk + keyboard -->
-<rect x="130" y="488" width="540" height="12" rx="4" fill="#181818"/>
-<g transform="translate(0 -6)">
- <rect x="300" y="470" width="0" height="0"/>
-</g>
-<g id="kb" transform="translate(0 0)">
- <rect x="332" y="478" width="136" height="10" rx="3" fill="#1e1e1e" stroke="#3a3a3a"/>
- <g fill="#555"><rect class="key" x="338" y="481" width="14" height="3" rx="1"/><rect class="key" x="356" y="481" width="14" height="3" rx="1"/><rect class="key" x="374" y="481" width="14" height="3" rx="1"/><rect class="key" x="392" y="481" width="14" height="3" rx="1"/><rect class="key" x="410" y="481" width="14" height="3" rx="1"/><rect class="key" x="428" y="481" width="14" height="3" rx="1"/><rect class="key" x="446" y="481" width="14" height="3" rx="1"/></g>
-</g>
-<!-- coffee -->
-<g><rect x="590" y="462" width="26" height="26" rx="4" fill="#262626"/><path d="M616 468 q12 4 0 14" stroke="#262626" stroke-width="4" fill="none"/>
-<path d="M598 456 q-5 -8 0 -14 q5 -6 0 -14" stroke="#aaa" stroke-width="2" fill="none" opacity=".5"><animate attributeName="d" dur="3s" repeatCount="indefinite" values="M598 456 q-5 -8 0 -14 q5 -6 0 -14;M598 456 q5 -8 0 -14 q-5 -6 0 -14;M598 456 q-5 -8 0 -14 q5 -6 0 -14"/></path></g>
+
+<!-- subtle edge light on throne and floor reflections -->
+<path d="M368 428 L330 436" stroke="#e8c776" stroke-width="1" opacity=".25"/>
+<g class="dust" fill="#f1e6c4" id="dust"></g>
+<rect width="800" height="500" filter="url(#grain)" opacity=".5"/>
+<ellipse cx="400" cy="250" rx="520" ry="360" fill="none" stroke="#000" stroke-width="260" opacity=".55" filter="url(#blur6)"/>
 </svg>
 <div id="hint">tap for sound</div>
-<div id="yt" style="position:fixed;right:0;bottom:0;width:200px;height:113px;opacity:.01;pointer-events:none;z-index:-1"></div>
+<audio id="a" src="audio.mp3" loop preload="auto" playsinline></audio>
 <script>
-/* YouTube IFrame API: Succession main title theme (LlgWqcHXD8w), looped, unmuted on first user gesture */
 (function(){
-var VID='LlgWqcHXD8w',player,ready=false,unlocked=false;window.__ytState='init';
-var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-window.onYouTubeIframeAPIReady=function(){
- player=new YT.Player('yt',{width:200,height:113,videoId:VID,
-  playerVars:{autoplay:1,controls:0,loop:1,playlist:VID,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3,origin:location.origin},
-  events:{onReady:function(){ready=true;window.__ytState='ready';try{player.mute();player.playVideo()}catch(e){}if(unlocked)go()},
-   onStateChange:function(e){window.__ytState=e.data;
-    if(e.data===0){try{player.seekTo(0);player.playVideo()}catch(x){}}
-    if(e.data===1&&unlocked){var h=document.getElementById('hint');if(h)h.classList.add('gone')}},
-   onError:function(e){window.__ytState='error:'+e.data}}});
-};
-function go(){try{player.unMute();player.setVolume(100);player.playVideo();window.__ytUnmuted=true}catch(e){}}
-function gesture(){
- unlocked=true;
- if(ready)go();
- var h=document.getElementById('hint');if(h&&ready)setTimeout(function(){h.classList.add('gone')},600);
-}
-['pointerdown','touchstart','touchend','keydown','click','wheel'].forEach(function(e){window.addEventListener(e,gesture,true)});
-document.addEventListener('visibilitychange',function(){if(!player||!ready)return;try{document.hidden?player.pauseVideo():player.playVideo()}catch(e){}});
+var d=document.getElementById('dust'),ns='http://www.w3.org/2000/svg';
+for(var i=0;i<26;i++){var c=document.createElementNS(ns,'circle');
+ c.setAttribute('cx',(120+Math.random()*560).toFixed(0));c.setAttribute('cy',(280+Math.random()*190).toFixed(0));
+ c.setAttribute('r',(.8+Math.random()*1.8).toFixed(1));c.style.animationDelay=(-Math.random()*9).toFixed(1)+'s';
+ c.style.animationDuration=(7+Math.random()*6).toFixed(1)+'s';d.appendChild(c);}
+var a=document.getElementById('a'),h=document.getElementById('hint');a.loop=true;a.volume=1;
+function ok(){h.classList.add('gone')}
+function play(){var p=a.play();if(p&&p.then)p.then(ok,function(){})}
+a.addEventListener('playing',ok);
+a.addEventListener('pause',function(){if(!document.hidden)setTimeout(play,150)});
+a.addEventListener('ended',function(){a.currentTime=0;play()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)play()});
+window.addEventListener('focus',play);
+['pointerdown','touchstart','touchend','click','keydown','wheel','scroll','mousedown'].forEach(function(e){window.addEventListener(e,play,{capture:true,passive:true})});
+play();setInterval(function(){if(a.paused)play()},1500);
 })();
 </script>
 </body>
