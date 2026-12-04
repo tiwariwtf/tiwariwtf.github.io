@@ -5,119 +5,173 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prabhat Tiwari</title>
 <style>
-html,body{margin:0;height:100%;background:#030303;overflow:hidden;font-family:ui-monospace,Menlo,monospace}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#151311 0%,#080808 60%,#020202 100%)}
-svg{width:min(100vw,175vh);height:auto;max-height:100vh;display:block}
-#hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#8c8470;font-size:11px;letter-spacing:.28em;text-transform:uppercase;animation:pulse 2.4s ease-in-out infinite;transition:opacity .8s;pointer-events:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#efe3dc;font-family:ui-monospace,Menlo,monospace}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#amp{width:min(92vw,150vh,760px);height:auto;max-height:92vh;display:block;overflow:visible}
+#hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#8a7358;font-size:11px;letter-spacing:.28em;text-transform:uppercase;animation:pulse 2.4s ease-in-out infinite;transition:opacity .8s;pointer-events:none}
 #hint.gone{opacity:0;animation:none}
 @keyframes pulse{50%{opacity:.3}}
-.light{animation:lp 5s ease-in-out infinite}
-@keyframes lp{0%,100%{opacity:.55}50%{opacity:.95}}
-.beam{animation:lp 5s ease-in-out infinite;animation-delay:-1s}
-#torso{transform-origin:450px 330px;animation:br 4.5s ease-in-out infinite}
-@keyframes br{50%{transform:scale(1.012,1.022)}}
-#head{transform-origin:432px 212px;animation:nod 1.7s ease-in-out infinite}
-@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(2.6deg) translateY(1.5px)}60%{transform:rotate(-.6deg)}}
-.ear{animation:ep 1.7s ease-in-out infinite}
-@keyframes ep{0%,100%{opacity:.35}30%{opacity:1}}
-#foot{transform-origin:350px 330px;animation:ft 1.7s ease-in-out infinite}
-@keyframes ft{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg)}}
-.dust circle{animation:rise 9s linear infinite;opacity:0}
-@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(18px,-300px);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:30s!important}}
+#cone,#dust,#surr,#halo,#cab{transform-box:fill-box;transform-origin:center}
 </style>
 </head>
 <body>
-<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Silhouette of a boy in headphones sitting like a king">
+<svg id="bg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
- <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3e3b0" stop-opacity=".75"/><stop offset=".45" stop-color="#c9a45c" stop-opacity=".22"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/></radialGradient>
- <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d0" stop-opacity=".30"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></linearGradient>
- <radialGradient id="floor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9bd78" stop-opacity=".28"/><stop offset="1" stop-color="#d9bd78" stop-opacity="0"/></radialGradient>
- <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#b8923f"/></linearGradient>
- <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
- <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
- <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
- <!-- shapes reused for dark body and gold rim -->
- <g id="legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
-  <path d="M470 352 L372 352 L368 428" stroke-width="30"/>
-  <path d="M370 432 L330 436" stroke-width="20"/>
-  <path d="M474 330 L356 322" stroke-width="32"/>
-  <g id="foot"><path d="M352 326 L318 392" stroke-width="26"/><path d="M322 396 L286 404" stroke-width="17"/></g>
- </g>
- <g id="torsoShape" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M418 232 C400 250 412 300 440 346 L496 346 C500 300 492 252 466 226 Z" fill="currentColor"/>
-  <path d="M456 240 C490 262 504 296 482 306 L430 304" stroke-width="22" fill="none" stroke="currentColor"/>
-  <path d="M432 300 L394 300" stroke-width="15" fill="none" stroke="currentColor"/>
- </g>
- <g id="headShape">
-  <path d="M432 222 L430 196 L452 196 L456 224 Z" fill="currentColor"/>
-  <path d="M398 150 C396 112 424 96 450 104 C478 112 482 150 474 178 C468 200 450 210 430 208 C412 204 400 184 398 150 Z" fill="currentColor"/>
-  <path d="M398 168 L386 176 L398 184 Z" fill="currentColor"/>
- </g>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="softer" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter>
+ <radialGradient id="vg" cx="50%" cy="50%" r="70%"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a4338" stop-opacity=".28"/></radialGradient>
+ <g id="flower"><g>
+  <ellipse cx="0" cy="-34" rx="19" ry="36"/><ellipse cx="0" cy="-34" rx="19" ry="36" transform="rotate(72)"/><ellipse cx="0" cy="-34" rx="19" ry="36" transform="rotate(144)"/><ellipse cx="0" cy="-34" rx="19" ry="36" transform="rotate(216)"/><ellipse cx="0" cy="-34" rx="19" ry="36" transform="rotate(288)"/>
+ </g></g>
 </defs>
-
-<rect width="800" height="500" fill="#000" opacity="0"/>
-<ellipse class="light" cx="440" cy="250" rx="300" ry="230" fill="url(#glow)"/>
-<polygon class="beam" points="400,-10 520,-10 640,460 260,460" fill="url(#cone)"/>
-<ellipse cx="420" cy="452" rx="330" ry="34" fill="url(#floor)"/>
-
-<!-- throne chair back -->
-<g>
- <path d="M500 440 L500 120 Q500 92 530 92 L560 92 Q590 92 590 120 L590 440 Z" fill="#050505" stroke="#2a2418" stroke-width="2"/>
- <path d="M508 128 Q508 100 530 100" stroke="#b8923f" stroke-width="2" fill="none" opacity=".55"/>
- <path d="M470 340 L600 340 L600 366 L470 366 Z" fill="#060606"/>
- <rect x="380" y="362" width="226" height="12" fill="#040404"/>
- <rect x="486" y="374" width="18" height="70" fill="#040404"/><rect x="586" y="374" width="18" height="70" fill="#040404"/>
+<rect width="1000" height="700" fill="#f1e4dc"/>
+<g filter="url(#softer)" opacity=".9">
+ <circle cx="130" cy="120" r="170" fill="#efc3c0"/><circle cx="880" cy="90" r="190" fill="#f5d6b8"/>
+ <circle cx="900" cy="600" r="210" fill="#e9b4b6"/><circle cx="90" cy="610" r="180" fill="#f3cbb0"/>
+ <circle cx="500" cy="40" r="140" fill="#f8e8d2"/><circle cx="520" cy="690" r="150" fill="#d6dcc0"/>
 </g>
-
-<!-- boy: gold rim copy offset, dark body on top -->
-<g id="boy">
- <g color="#f1dca0" fill="#f1dca0" transform="translate(-3,-2.5)" opacity=".95" filter="url(#blur1)">
-  <use href="#legs" stroke="#f1dca0"/>
-  <g id="torsoR"><use href="#torsoShape" stroke="#f1dca0"/></g>
-  <use href="#headShape"/>
- </g>
- <g color="#020202" fill="#020202">
-  <use href="#legs" stroke="#020202"/>
-  <g id="torso"><use href="#torsoShape" stroke="#020202"/>
-   <g id="head">
-    <use href="#headShape"/>
-    <!-- headphones -->
-    <path d="M392 156 C388 100 440 78 470 104 C486 120 484 150 480 164" fill="none" stroke="#020202" stroke-width="9" stroke-linecap="round"/>
-    <path d="M393 150 C392 106 438 84 468 106" fill="none" stroke="url(#rim)" stroke-width="2" opacity=".9"/>
-    <ellipse cx="438" cy="170" rx="19" ry="25" fill="#020202"/>
-    <path d="M419 160 C421 142 440 140 454 150" fill="none" stroke="url(#rim)" stroke-width="2.4" opacity=".95"/>
-    <ellipse class="ear" cx="438" cy="170" rx="9" ry="14" fill="none" stroke="#e8c776" stroke-width="1.4"/>
-   </g>
-  </g>
- </g>
+<g filter="url(#soft)">
+ <use href="#flower" transform="translate(150 150) scale(2.6)" fill="#e9a9ae" opacity=".85"/>
+ <use href="#flower" transform="translate(330 70) scale(1.5) rotate(20)" fill="#f6dcc2" opacity=".9"/>
+ <use href="#flower" transform="translate(860 170) scale(2.8) rotate(35)" fill="#f2c0b6" opacity=".85"/>
+ <use href="#flower" transform="translate(690 60) scale(1.3) rotate(10)" fill="#efb3b8" opacity=".8"/>
+ <use href="#flower" transform="translate(110 520) scale(2.2) rotate(50)" fill="#f4cfae" opacity=".85"/>
+ <use href="#flower" transform="translate(250 640) scale(1.6)" fill="#e8aab0" opacity=".8"/>
+ <use href="#flower" transform="translate(880 540) scale(3) rotate(15)" fill="#eeb1b0" opacity=".85"/>
+ <use href="#flower" transform="translate(740 660) scale(1.7) rotate(60)" fill="#f7e0c6" opacity=".9"/>
+ <circle cx="150" cy="150" r="14" fill="#d9a35f"/><circle cx="860" cy="170" r="15" fill="#d9a35f"/><circle cx="880" cy="540" r="16" fill="#d29a5a"/><circle cx="110" cy="520" r="12" fill="#d9a35f"/>
+ <ellipse cx="60" cy="330" rx="40" ry="120" fill="#c3cfa9" opacity=".6"/><ellipse cx="950" cy="380" rx="36" ry="110" fill="#c3cfa9" opacity=".6"/>
 </g>
-
-<!-- subtle edge light on throne and floor reflections -->
-<path d="M368 428 L330 436" stroke="#e8c776" stroke-width="1" opacity=".25"/>
-<g class="dust" fill="#f1e6c4" id="dust"></g>
-<rect width="800" height="500" filter="url(#grain)" opacity=".5"/>
-<ellipse cx="400" cy="250" rx="520" ry="360" fill="none" stroke="#000" stroke-width="260" opacity=".55" filter="url(#blur6)"/>
+<rect width="1000" height="700" fill="url(#vg)"/>
 </svg>
+<div id="wrap">
+<svg id="amp" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Premium black and gold guitar amplifier">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".45" stop-color="#c79a45"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+ <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f6a28"/><stop offset=".3" stop-color="#f3dc98"/><stop offset=".6" stop-color="#c79a45"/><stop offset="1" stop-color="#8f6a28"/></linearGradient>
+ <linearGradient id="vinyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1c1b"/><stop offset=".5" stop-color="#0d0d0c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+ <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".18" stop-color="#fff" stop-opacity=".09"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#241b10"/><path d="M0 3H6M3 0V6" stroke="#b58d45" stroke-width="1.5" opacity=".75"/><path d="M0 0L6 6" stroke="#e7c97c" stroke-width=".5" opacity=".35"/></pattern>
+ <radialGradient id="cone" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#34302b"/><stop offset=".6" stop-color="#14120f"/><stop offset="1" stop-color="#050505"/></radialGradient>
+ <radialGradient id="cap" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#6a5a3a"/><stop offset="1" stop-color="#0c0a07"/></radialGradient>
+ <radialGradient id="knob" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fbeab5"/><stop offset=".55" stop-color="#c79a45"/><stop offset="1" stop-color="#6e4f1c"/></radialGradient>
+ <radialGradient id="glowg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".95"/><stop offset=".5" stop-color="#e2b25a" stop-opacity=".35"/><stop offset="1" stop-color="#e2b25a" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="gb"><feGaussianBlur stdDeviation="5"/></filter>
+ <clipPath id="gclip"><rect x="198" y="168" width="404" height="326" rx="6"/></clipPath>
+</defs>
+<ellipse cx="400" cy="520" rx="270" ry="22" fill="#3a2418" opacity=".45" filter="url(#shadow)"/>
+<ellipse id="halo" cx="400" cy="320" rx="330" ry="270" fill="url(#glowg)" opacity=".15"/>
+<g id="cab">
+ <path d="M300 74 V58 Q300 44 316 44 H484 Q500 44 500 58 V74" fill="none" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+ <path d="M300 74 V58 Q300 44 316 44 H484 Q500 44 500 58 V74" fill="none" stroke="url(#goldH)" stroke-width="1.6" transform="translate(0,-4)" opacity=".8"/>
+ <rect x="292" y="70" width="16" height="10" rx="2" fill="url(#gold)"/><rect x="492" y="70" width="16" height="10" rx="2" fill="url(#gold)"/>
+ <rect x="150" y="76" width="500" height="424" rx="14" fill="url(#vinyl)"/>
+ <rect x="150" y="76" width="500" height="424" rx="14" fill="url(#sheen)"/>
+ <rect x="150" y="76" width="500" height="424" rx="14" fill="none" stroke="#2a2825" stroke-width="1.5"/>
+ <rect x="161" y="87" width="478" height="402" rx="9" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+ <rect x="176" y="98" width="448" height="58" rx="4" fill="#0a0a09" stroke="url(#gold)" stroke-width="1.6"/>
+ <rect x="182" y="104" width="436" height="46" rx="2" fill="url(#goldH)" opacity=".18"/>
+ <g>
+  <rect x="190" y="106" width="150" height="42" rx="4" fill="#0a0907" stroke="url(#gold)" stroke-width="1.2"/>
+  <text x="265" y="136" text-anchor="middle" font-family="'Brush Script MT','Snell Roundhand','Segoe Script','Apple Chancery',cursive" font-style="italic" font-size="32" fill="url(#gold)" stroke="#f6e3a4" stroke-width=".4">Marshall</text>
+ </g>
+ <g id="knobs">
+  <g transform="translate(372 127)"><circle r="12.5" fill="#050505" stroke="#9c7a35" stroke-width=".8"/><circle r="9.5" fill="url(#knob)"/><path d="M0 0L0-9" stroke="#1a1208" stroke-width="2" transform="rotate(-40)"/></g>
+  <g transform="translate(416 127)"><circle r="12.5" fill="#050505" stroke="#9c7a35" stroke-width=".8"/><circle r="9.5" fill="url(#knob)"/><path d="M0 0L0-9" stroke="#1a1208" stroke-width="2" transform="rotate(25)"/></g>
+  <g transform="translate(460 127)"><circle r="12.5" fill="#050505" stroke="#9c7a35" stroke-width=".8"/><circle r="9.5" fill="url(#knob)"/><path d="M0 0L0-9" stroke="#1a1208" stroke-width="2" transform="rotate(60)"/></g>
+  <g transform="translate(504 127)"><circle r="12.5" fill="#050505" stroke="#9c7a35" stroke-width=".8"/><circle r="9.5" fill="url(#knob)"/><path d="M0 0L0-9" stroke="#1a1208" stroke-width="2" transform="rotate(-10)"/></g>
+  <g transform="translate(548 127)"><circle r="12.5" fill="#050505" stroke="#9c7a35" stroke-width=".8"/><circle r="9.5" fill="url(#knob)"/><path d="M0 0L0-9" stroke="#1a1208" stroke-width="2" transform="rotate(40)"/></g>
+  <circle cx="592" cy="127" r="6" fill="#3a0d08" stroke="url(#gold)" stroke-width="1.5"/>
+  <circle id="led" cx="592" cy="127" r="3.4" fill="#ff7a4a" opacity=".6"/>
+ </g>
+ <rect x="194" y="164" width="412" height="334" rx="8" fill="#0a0907" stroke="url(#gold)" stroke-width="2"/>
+ <rect x="198" y="168" width="404" height="326" rx="6" fill="url(#weave)"/>
+ <g clip-path="url(#gclip)">
+  <ellipse id="glow2" cx="400" cy="331" rx="190" ry="190" fill="url(#glowg)" opacity="0"/>
+  <g id="woof">
+   <g id="surr"><circle cx="400" cy="331" r="148" fill="#060504" opacity=".82"/><circle cx="400" cy="331" r="148" fill="none" stroke="#e7c97c" stroke-width="2" opacity=".55"/><circle cx="400" cy="331" r="132" fill="none" stroke="#b58d45" stroke-width="1" opacity=".5"/></g>
+   <g id="cone2"><circle cx="400" cy="331" r="118" fill="url(#cone)" opacity=".94"/>
+    <circle cx="400" cy="331" r="100" fill="none" stroke="#3a342b" stroke-width="1.2"/><circle cx="400" cy="331" r="78" fill="none" stroke="#2c2720" stroke-width="1.2"/><circle cx="400" cy="331" r="58" fill="none" stroke="#3a342b" stroke-width="1.2"/>
+    <circle id="capc" cx="400" cy="331" r="34" fill="url(#cap)" stroke="#d3ac5d" stroke-width="1.4"/></g>
+  </g>
+  <rect x="198" y="168" width="404" height="326" fill="url(#weave)" opacity=".5"/>
+ </g>
+ <g fill="url(#gold)"><path d="M150 76h26l-8 8h-10v10l-8 8z"/><path d="M650 76h-26l8 8h10v10l8 8z"/><path d="M150 500h26l-8-8h-10v-10l-8-8z"/><path d="M650 500h-26l8-8h10v-10l8-8z"/></g>
+ <rect x="190" y="500" width="40" height="10" rx="4" fill="#0a0a0a" stroke="#3a3328"/><rect x="570" y="500" width="40" height="10" rx="4" fill="#0a0a0a" stroke="#3a3328"/>
+ <rect x="372" y="486" width="56" height="10" rx="2" fill="#0a0907" stroke="url(#gold)" stroke-width=".8"/>
+</g>
+<g id="dust" fill="#f6e3a4"></g>
+</svg>
+</div>
 <div id="hint">tap for sound</div>
 <audio id="a" src="audio.mp3" loop preload="auto" playsinline></audio>
 <script>
 (function(){
-var d=document.getElementById('dust'),ns='http://www.w3.org/2000/svg';
-for(var i=0;i<26;i++){var c=document.createElementNS(ns,'circle');
- c.setAttribute('cx',(120+Math.random()*560).toFixed(0));c.setAttribute('cy',(280+Math.random()*190).toFixed(0));
- c.setAttribute('r',(.8+Math.random()*1.8).toFixed(1));c.style.animationDelay=(-Math.random()*9).toFixed(1)+'s';
- c.style.animationDuration=(7+Math.random()*6).toFixed(1)+'s';d.appendChild(c);}
 var a=document.getElementById('a'),h=document.getElementById('hint');a.loop=true;a.volume=1;
+var $=function(i){return document.getElementById(i)};
+var surr=$('surr'),cone2=$('cone2'),capc=$('capc'),halo=$('halo'),glow2=$('glow2'),cab=$('cab'),led=$('led'),bg=$('bg');
 function ok(){h.classList.add('gone')}
 function play(){var p=a.play();if(p&&p.then)p.then(ok,function(){})}
 a.addEventListener('playing',ok);
 a.addEventListener('pause',function(){if(!document.hidden)setTimeout(play,150)});
 a.addEventListener('ended',function(){a.currentTime=0;play()});
-document.addEventListener('visibilitychange',function(){if(!document.hidden)play()});
-window.addEventListener('focus',play);
-['pointerdown','touchstart','touchend','click','keydown','wheel','scroll','mousedown'].forEach(function(e){window.addEventListener(e,play,{capture:true,passive:true})});
-play();setInterval(function(){if(a.paused)play()},1500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){play();resume()}});
+window.addEventListener('focus',function(){play();resume()});
+var ctx=null,an=null,data=null,wired=false,failed=false;
+function wire(){
+ if(wired||failed)return;
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC){failed=true;return}
+  ctx=new AC();
+  if(ctx.state!=='running'){ctx.resume&&ctx.resume()}
+  var src=ctx.createMediaElementSource(a);
+  an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.6;
+  src.connect(an);an.connect(ctx.destination);
+  data=new Uint8Array(an.frequencyBinCount);wired=true;
+  document.addEventListener('visibilitychange',resume);
+ }catch(e){failed=true}
+}
+function resume(){if(ctx&&ctx.state!=='running'){try{ctx.resume()}catch(e){}}}
+function gesture(){play();wire();resume();}
+['pointerdown','touchstart','touchend','click','keydown','wheel','scroll','mousedown'].forEach(function(e){window.addEventListener(e,gesture,{capture:true,passive:true})});
+play();setInterval(function(){if(a.paused)play();if(wired)resume()},1500);
+var d=$('dust'),ns='http://www.w3.org/2000/svg',motes=[];
+for(var i=0;i<18;i++){var c=document.createElementNS(ns,'circle');c.setAttribute('r',(.8+Math.random()*1.6).toFixed(1));d.appendChild(c);motes.push({c:c,x:120+Math.random()*560,y:300+Math.random()*220,v:.15+Math.random()*.3,o:Math.random()*6})}
+var bass=0,mid=0,hi=0,t0=performance.now();
+function frame(now){
+ var t=(now-t0)/1000,b=0,m=0,hh=0,live=false;
+ if(wired&&ctx&&ctx.state==='running'&&!a.paused){
+  an.getByteFrequencyData(data);
+  var n=data.length,i,s=0;
+  for(i=1;i<=7;i++)s+=data[i];b=s/7/255;
+  s=0;for(i=8;i<=40;i++)s+=data[i];m=s/33/255;
+  s=0;for(i=41;i<=140;i++)s+=data[i];hh=s/100/255;
+  live=true;
+  b=Math.min(1,Math.max(0,(b-.25)*1.9));m=Math.min(1,m*1.5);hh=Math.min(1,hh*2);
+ }else if(!a.paused){
+  b=.18+.1*Math.sin(t*3.1);m=.15;hh=.1;
+ }
+ bass+=(b-bass)*(b>bass?.6:.14);mid+=(m-mid)*.25;hi+=(hh-hi)*.3;
+ var sc=1+bass*.075, ss=1+bass*.045;
+ cone2.style.transform='scale('+sc.toFixed(4)+')';cone2.style.transformOrigin='400px 331px';
+ capc.style.transform='scale('+(1+bass*.18).toFixed(4)+')';capc.style.transformOrigin='400px 331px';
+ surr.style.transform='scale('+ss.toFixed(4)+')';surr.style.transformOrigin='400px 331px';
+ var g=Math.min(1,.12+bass*.9+mid*.3);
+ halo.setAttribute('opacity',(.12+g*.7).toFixed(3));
+ halo.style.transform='scale('+(1+bass*.06).toFixed(3)+')';
+ glow2.setAttribute('opacity',(bass*.28+mid*.1).toFixed(3));
+ led.setAttribute('opacity',(.45+Math.min(.55,mid*1.2+bass*.5)).toFixed(3));
+ cab.style.transform='translateY('+(-bass*1.6).toFixed(2)+'px)';
+ bg.style.filter='brightness('+(1+bass*.05+hi*.02).toFixed(3)+') saturate('+(1+mid*.12).toFixed(3)+')';
+ for(var k=0;k<motes.length;k++){var q=motes[k];q.y-=q.v*(1+bass*3);if(q.y<40){q.y=520;q.x=120+Math.random()*560}
+  q.c.setAttribute('cx',(q.x+Math.sin(t+q.o)*8).toFixed(1));q.c.setAttribute('cy',q.y.toFixed(1));
+  q.c.setAttribute('opacity',(Math.max(0,Math.min(.55,(q.y-40)/200))*(.3+bass)).toFixed(2));}
+ window.__lvl={bass:bass,mid:mid,live:live,state:ctx?ctx.state:'none'};
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
